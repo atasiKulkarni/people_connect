@@ -6,9 +6,12 @@ import loginReducer from "../features/Login/slice/LoginSlice"
 import eventReducer from "../features/Events/slice/EventSlice"
 import appSettingsReducer from '../features/AppSettings/slice/AppSettingsSlice';
 import engageReducer from "../features/Engage/slice/EngageSlice"
+import authReducer from "./slices/authSlice";
+
 export const store = configureStore({
   reducer: {
     appSettings: appSettingsReducer,
+    auth: authReducer,
     banners: bannerReducer,
     employee: employeeReducer,
     event: eventReducer,

@@ -66,7 +66,8 @@ export const PaginatedTable: React.FC<PaginatedTableProps> = ({ data }) => {
                   (
                     <div className='bg-gray-200 rounded-full h-10 w-10 flex items-center justify-center'>
                     <p className='font-[Runik] text-sm font-medium text-black'>
-                    {getInitials(`${item.first_name} ${item.last_name}`)} 
+                    {/* {getInitials(`${item.first_name} ${item.last_name}`)}  */}
+                    Nyra
                       </p>
                   </div>
                   )}

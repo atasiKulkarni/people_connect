@@ -5,11 +5,7 @@ export const msalConfig: Configuration = {
   auth: {
      clientId: import.meta.env.VITE_AZURE_CLIENT_ID,
     authority: import.meta.env.VITE_AUTHORITY,
-    redirectUri: import.meta.env.VITE_REDIRECTION_URL,
-
-    // clientId: "79891210-60e9-4946-9e62-3d1d27165e4a",
-    // authority: "https://login.microsoftonline.com/7fad5638-a3eb-43d6-a916-61d702fc333e",
-    // redirectUri: "http://localhost:5173/", 
+    redirectUri: import.meta.env.VITE_REDIRECTION_URL, 
     navigateToLoginRequestUrl: false,
   },
   cache: {

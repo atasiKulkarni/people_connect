@@ -250,7 +250,8 @@ export const NoticeBoard = () => {
                 ) : (
                   <div className="bg-gray-200 rounded-full h-10 w-10 flex items-center justify-center">
                     <p className="font-[Runik] text-sm font-medium text-black">
-                      {getInitials(`${event.first_name} ${event.last_name}`)}
+                      {/* {getInitials(`${event.first_name} ${event.last_name}`)} */}
+                      Nyra
                     </p>
                   </div>
                 )}
@@ -280,7 +281,8 @@ export const NoticeBoard = () => {
                 ) : (
                   <div className="bg-gray-200 rounded-full h-10 w-10 flex items-center justify-center">
                     <p className="font-[Runik] text-sm font-medium text-black">
-                      {getInitials(`${event.first_name} ${event.last_name}`)}
+                      {/* {getInitials(`${event.first_name} ${event.last_name}`)} */}
+                      Nyra
                     </p>
                   </div>
                 )}

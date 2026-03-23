@@ -27,7 +27,8 @@ export const WorkAnniversary: React.FC<LeaveProps> = ({ data }) => {
               <div className="bg-[#e5beed] rounded-full h-12 w-12  flex items-center justify-center">
                  <div className="bg-gray-100 rounded-full h-9 w-9 flex items-center justify-center">
                 <p className="font-[Runik] text-sm font-semibold text-[#9f73eb]">
-                  {getInitials(`${event.first_name} ${event.last_name}`)}
+                  {/* {getInitials(`${event.first_name} ${event.last_name}`)} */}
+                  Nyra
                 </p>
               </div>
               </div>

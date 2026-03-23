@@ -1,4 +1,4 @@
-import { API_ENDPOINTS } from "../../../utility/core/apiEndpoint";
+import { API_ENDPOINTS } from "../../../utility/api/apiEndpoint";
 
 export enum EventUrlType {
   event,

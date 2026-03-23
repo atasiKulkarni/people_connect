@@ -2,7 +2,7 @@ import React, { useEffect } from "react";
 import { useMsal } from "@azure/msal-react";
 import { useNavigate } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { SSOLogin } from "../../action/LoginAction";
+import { setAuth } from "../../../../redux/slices/authSlice";
 import { apiRequest } from "../../../../authConfig";
 import type { AppDispatch } from "../../../../redux/store";
 import {
@@ -24,23 +24,20 @@ export const RedirectHandler = () => {
         console.log("handleRedirectPromise response:", response);
         
         if (response) {
-          // User was redirected back after SSO login
           const account = response.account || accounts[0];
           console.log("Account found:", account);
           
           if (account) {
-            // Acquire token and login
             await acquireTokenAndLogin(account);
-            return; // Exit - redirect handling complete
+            return;
           }
         }
         
-        // No redirect response - check if user is already logged in
         if (accounts.length > 0) {
-          console.log("User already logged in, redirecting to home");
+          console.log("User already logged in");
           navigate("/home", { replace: true });
         } else {
-          console.log("No user logged in - redirecting to login page");
+          console.log("Redirecting to login page");
           navigate("/login", { replace: true });
         }
       } catch (err) {
@@ -85,23 +82,20 @@ export const RedirectHandler = () => {
         return;
       }
 
-      console.log("Dispatching SSOLogin...");
-      dispatch(SSOLogin(accessToken))
-        .unwrap()
-        .then((response) => {
-          console.log("LOGIN_RESPONSE:", response);
-          navigate("/home", { replace: true });
-        })
-        .catch((err) => {
-          console.error("SSOLogin dispatch error:", err);
-          navigate("/login", { replace: true });
-        });
+      console.log("Token acquired successfully");
+
+      // Save token to Redux + localStorage
+      dispatch(setAuth({
+        accessToken,
+        user: account,
+      }));
+
+      navigate("/home", { replace: true });
     } catch (err) {
       console.error("Token acquisition error:", err);
       navigate("/login", { replace: true });
     }
   };
 
-  // Show nothing while checking for redirect
   return <div style={{ display: "none" }} />;
 };

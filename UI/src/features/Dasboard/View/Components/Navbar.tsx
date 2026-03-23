@@ -7,10 +7,9 @@ import { Sidebar } from "./Sidebar";
 import { useEffect, useRef, useState } from "react";
 import { useNavigate } from "react-router-dom";
 import { IoIosLogOut } from "react-icons/io";
-// import { useAppSelector } from "../../../../utility/hooks";
-// import { fetchedLoginJson } from "../../../Login/slice/LoginSlice";
-// import { getInitials } from "../../../../utility/Initials";
-import { ClockInOut } from "./ClockInOut";
+import { useAppSelector } from "../../../../utility/hooks";
+import { fetchedAuthJson } from "../../../../redux/slices/authSlice";
+import { getInitials } from "../../../../utility/Initials";
 
 export const Navbar = () => {
   const { instance } = useMsal();
@@ -19,8 +18,7 @@ export const Navbar = () => {
   const navigation = useNavigate();
   const sidebarRef = useRef<HTMLDivElement>(null);
   const buttonRef = useRef<HTMLButtonElement>(null);
-
-  // const user = useAppSelector(fetchedLoginJson);
+  const user = useAppSelector(fetchedAuthJson);
 
   const toggleBar = () => {
     setIsOpen(!isOpen);
@@ -60,65 +58,39 @@ export const Navbar = () => {
     navigation("/home/profile");
   };
   return (
-    <div className="bg-[linear-gradient(73deg,#005DAC,#005DAC,#005DAC)] grid grid-cols-8 w-full items-center h-16 fixed top-0 z-50">
+    <div className="bg-white grid grid-cols-8 w-full items-center h-15 fixed top-0 z-50">
       <div className="col-span-2 flex">
         <div
-          className="text-white cursor-pointer content-center pl-5"
+          className="text-black cursor-pointer content-center pl-5"
           onClick={() => toggleBar()}
         >
           <IoGridOutline className="w-5 h-5" />
         </div>
 
-        <div className="w-full h-full flex flex-col ml-6">
-          <p className="text-[#FEBE10] text-[Rubik] text-base font-semibold absolute top-0 left-20">
+        <div className="w-full h-full flex flex-col ml-10">
+          <p className="text-[#FEBE10] text-[Rubik] text-sm font-semibold absolute top-2 left-19">
             PEOPLE
           </p>
-          <img src={Image.connect} className="w-36 object-contain" />
+          <img src={Image.connect} className="w-22 object-contain" />
         </div>
       </div>
 
-      <div className="col-span-3 text-black flex items-center bg-white/10 w-full rounded-md p-2 h-10 content-center">
-        <CiSearch className="w-8 h-8 " color="white" />
+      <div className="col-span-3 text-black flex items-center bg-white/10 w-full rounded-2xl p-1 pl-2 content-center border border-gray-400">
+        <CiSearch className="w-6 h-6" color="black" />
         <input
           type="text"
-          placeholder="Search by Employee Name,Designation or Department"
-          className="w-full ml-3 placeholder-gray-300 focus:outline-none text-sm text-white"
+          placeholder="Search for Employee"
+          className="w-full ml-1 placeholder-gray-600 focus:outline-none text-xs text-white"
         />
       </div>
 
       <div className="col-span-3 text-white flex w-full justify-end items-center pr-5">
-        {/* <div className="text-white flex w-full justify-end items-center mr-6">
-          <div>
-            <p className="text-[10px] font-[Rubik] font-medium">Clockin</p>
-            <input
-              type="text"
-              placeholder="11:30:05"
-              className="w-15 h-6 placeholder-white focus:outline-none text-[10px] text-white font-medium font-[Rubik] border border-white/50 rounded-xs text-center"
-            />
-          </div>
-
-          <div className="ml-3">
-            <p className="text-[10px] font-[Rubik] font-medium">Clockout</p>
-            <input
-              type="text"
-              placeholder="05:23:45"
-              className="w-15 h-6 placeholder-white focus:outline-none text-[10px] text-white font-medium font-[Rubik] border border-white/50 rounded-xs text-center"
-            />
-          </div>
-
-          <div className="ml-3">
-            <div className="w-15 py-2 placeholder-white focus:outline-none text-[12px] text-[#005DAC] font-medium font-[Rubik] border border-white/50 rounded-sm text-center bg-white">
-              Check In
-            </div>
-          </div>
-        </div> */}
-        <ClockInOut />
-        <IoNotificationsOutline className="w-6 h-6" />
+        {/* <ClockInOut /> */}
+        <IoNotificationsOutline className="w-6 h-6" color="gray" />
 
         <div className="ml-4 cursor-pointer" onClick={() => setShow(!show)}>
-          <div className="bg-white rounded-full w-8 h-8 text-[#005DAC] items-center flex justify-center font-medium font-[Rubik] text-xs">
-          {/* {getInitials(`${user[0].name}`)} */}
-          Nyra
+          <div className="bg-gray-100 rounded-full w-8 h-8 text-black items-center flex justify-center font-medium font-[Rubik] text-xs border border-gray-200">
+            {getInitials(`${user.name}`)}
           </div>
         </div>
       </div>
@@ -144,15 +116,12 @@ export const Navbar = () => {
           <div className=" flex flex-row items-center p-3 border-b border-gray-200">
             <div className="bg-gray-200 rounded-full w-15 h-15 items-center flex justify-center text-center ">
               <p className="text-gray-800 font-[Rubik] font-medium text-xl text-center">
-              
-                {/* {getInitials(`${user[0].name}`)} */}
-                Nyra
+                {getInitials(`${user.name}`)}
               </p>
             </div>
             <div className=" ml-3">
               <p className="text-black font-[Rubik] font-medium text-sm ">
-              {/* {user[0].name} */}
-              Nyra
+                {user[0].name}
               </p>
               <p className="text-gray-500 font-[Rubik] font-normal text-sm">
                 1004213
