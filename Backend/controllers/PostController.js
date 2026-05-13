@@ -78,9 +78,11 @@ const getPosts = async (req, res) => {
   try {
     const result = await pool.query(
       `SELECT e.*, 
-       (SELECT COUNT(*) FROM LikePost WHERE post_id = e.id) as total_likes,
+
+(SELECT COUNT(*) FROM "like_post" WHERE post_id = e.id) as total_likes,
        -- Check if THIS user liked it
-       EXISTS(SELECT 1 FROM LikePost WHERE post_id = e.id AND user_name = $1) as is_liked,
+
+EXISTS(SELECT 1 FROM "like_post" WHERE post_id = e.id AND user_name = $1) as is_liked
        (SELECT COUNT(*) FROM SavePost WHERE post_id = e.id) as total_saved_post,
        -- Check if THIS user saved it
        EXISTS(SELECT 1 FROM SavePost WHERE post_id = e.id AND user_name = $1) as is_saved
@@ -161,26 +163,26 @@ const deletePost = async (req, res) => {
 };
 
 const toggleLike = async (req, res) => {
-  const { post_id, user_name } = req.body; // user_name would be "Atasi"
+  const { post_id, user_name } = req.body;
 
   try {
     // Check if like exists
     const existingLike = await pool.query(
-      "SELECT * FROM LikePost WHERE post_id = $1 AND user_name = $2",
+      "SELECT * FROM like_post WHERE post_id = $1 AND user_name = $2",
       [post_id, user_name]
     );
 
     if (existingLike.rows.length > 0) {
       // If exists, remove it (Unlike)
       await pool.query(
-        "DELETE FROM LikePost WHERE post_id = $1 AND user_name = $2",
+        "DELETE FROM like_post WHERE post_id = $1 AND user_name = $2",
         [post_id, user_name]
       );
       return res.status(200).json({ liked: false, post_id });
     } else {
       // If not exists, add it (Like)
       await pool.query(
-        "INSERT INTO LikePost (post_id, user_name) VALUES ($1, $2)",
+        "INSERT INTO like_post (post_id, user_name) VALUES ($1, $2)",
         [post_id, user_name]
       );
       return res.status(200).json({ liked: true, post_id });
@@ -195,10 +197,10 @@ const getMyActivity = async (req, res) => {
   try {
     const result = await pool.query(
       `SELECT e.*, 
-      (SELECT COUNT(*) FROM LikePost WHERE post_id = e.id) as total_likes,
-      EXISTS(SELECT 1 FROM LikePost WHERE post_id = e.id AND user_name = $1) as is_liked
+      (SELECT COUNT(*) FROM like_post WHERE post_id = e.id) as total_likes,
+      EXISTS(SELECT 1 FROM like_post WHERE post_id = e.id AND user_name = $1) as is_liked
       FROM Engage e
-      JOIN LikePost l ON e.id = l.post_id
+      JOIN like_post l ON e.id = l.post_id
       WHERE l.user_name = $1
       ORDER BY l.created_at DESC`,
       [user_name]

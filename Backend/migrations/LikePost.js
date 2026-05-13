@@ -2,7 +2,7 @@ const pool = require('../config/db');
 
 const LikePost = async () => {
   const query = `
- CREATE TABLE IF NOT EXISTS LikePost (
+ CREATE TABLE IF NOT EXISTS like_post (
     id SERIAL PRIMARY KEY,
     post_id INTEGER REFERENCES Engage(id) ON DELETE CASCADE,
     user_name VARCHAR(255), -- In a real app, use user_id
@@ -12,9 +12,9 @@ const LikePost = async () => {
   `;
   try {
     await pool.query(query);
-    console.log("✅ Table 'LikePost' created successfully.");
+    console.log("✅ Table 'like_post' created successfully.");
   } catch (err) {
-    console.error("❌ Error creating 'LikePost' table:", err.message);
+    console.error("❌ Error creating 'like_post' table:", err.message);
   } 
 };
 

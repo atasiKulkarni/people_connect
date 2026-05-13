@@ -12,6 +12,7 @@ apiClient.interceptors.request.use(
   (config) => {
     const state = store.getState();
     const accessToken = state.auth.accessToken;
+    console.log("accessToken-->",accessToken)
     if (accessToken) {
       config.headers.Authorization = `Bearer ${accessToken}`;
             // Decode the token to get user info

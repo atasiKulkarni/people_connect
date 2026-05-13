@@ -7,7 +7,12 @@ var logger = require("morgan");
 const cors = require("cors");
 const fs = require("fs");
 var app = express();
+const initDB = require('./config/initTables');
 
+initDB()
+  .then(() => console.log("✅ All tables created"))
+  .catch(err => console.error("❌ DB Init Error:", err));
+  
 // ===== REST OF YOUR APP CODE =====
 var employeeRoute = require("./routes/EmployeeRoute");
 var eventRoute = require("./routes/EventRoute");
@@ -70,5 +75,7 @@ app.use(function (err, req, res, next) {
   res.status(err.status || 500);
   res.render("error");
 });
+
+
 
 module.exports = app;

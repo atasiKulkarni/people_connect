@@ -1,10 +1,15 @@
 const { Pool } = require("pg");
 
+
+const isProduction = !!process.env.DATABASE_URL;
+
 const pool = new Pool({
   connectionString: process.env.DATABASE_URL,
-  ssl: process.env.DB_SSL === "true"
+  ssl: isProduction
     ? { rejectUnauthorized: false }
-    : false
+    : false,
+
+
 
   // for local
   // user: "postgres",
