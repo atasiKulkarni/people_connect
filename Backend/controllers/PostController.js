@@ -78,11 +78,9 @@ const getPosts = async (req, res) => {
   try {
     const result = await pool.query(
       `SELECT e.*, 
-
-(SELECT COUNT(*) FROM "like_post" WHERE post_id = e.id) as total_likes,
+       (SELECT COUNT(*) FROM like_post WHERE post_id = e.id) as total_likes,
        -- Check if THIS user liked it
-
-EXISTS(SELECT 1 FROM "like_post" WHERE post_id = e.id AND user_name = $1) as is_liked
+       EXISTS(SELECT 1 FROM like_post WHERE post_id = e.id AND user_name = $1) as is_liked,
        (SELECT COUNT(*) FROM SavePost WHERE post_id = e.id) as total_saved_post,
        -- Check if THIS user saved it
        EXISTS(SELECT 1 FROM SavePost WHERE post_id = e.id AND user_name = $1) as is_saved
@@ -163,7 +161,7 @@ const deletePost = async (req, res) => {
 };
 
 const toggleLike = async (req, res) => {
-  const { post_id, user_name } = req.body;
+  const { post_id, user_name } = req.body; // user_name would be "Atasi"
 
   try {
     // Check if like exists
