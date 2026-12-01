@@ -19,7 +19,8 @@ import events from "../assets/calendar.png"
 import reward from "../assets/reward.avif"
 import chatbot from "../assets/chat-bot.jpg"
 import timeCard from "../assets/punch-in-out.png"
-
+import peopleConnectLogo from "../assets/people-connect-logo.svg"
+import loginIllustartion from "../assets/login-section-illustartion.svg"
 export const Image =  {
     connect,
     working,
@@ -41,5 +42,7 @@ export const Image =  {
     companyPolicy,
     reward,
     birthdayWish,
-    timeCard
+    timeCard,
+    peopleConnectLogo,
+    loginIllustartion
 }
