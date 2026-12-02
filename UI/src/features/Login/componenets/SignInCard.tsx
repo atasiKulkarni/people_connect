@@ -1,13 +1,21 @@
 // import SsoButton from "./SsoButton";
+import { useNavigate } from "react-router-dom";
 import { Image } from "../../../utility/Image";
 import SecurityNote from "./SecurityNote";
-// import { useAppDispatch, useAppSelector } from "@/redux/hooks";
-// import { startSsoLogin } from "./loginSlice";
-import React from "react";
+import { useAppDispatch } from "../../../utility/hooks";
+import { setAuthenticated } from "../loginSlice";
+import { ROUTES } from "../../../utility/constants/routes";
+
 
 export default function SignInCard() {
-  // const dispatch = useAppDispatch();
-  // const loading = useAppSelector((s) => s.login.loading);
+ const navigate = useNavigate();
+ const dispatch = useAppDispatch();
+ 
+ const handleLogin = () => {
+  localStorage.setItem("token", "dev-token"); // placeholder only
+  dispatch(setAuthenticated(true));
+  navigate(ROUTES.DASHBOARD, { replace: true });
+};
 
   return (
     <section className="relative flex rounded-2xl lg:rounded-none lg:rounded-r-2xl bg-white py-8 pb-20 px-6 sm:px-10 lg:px-20 items-center justify-center lg:h-full min-h-0">
@@ -34,7 +42,7 @@ export default function SignInCard() {
         </div>
 
         {/* sso login button */}
-        <div className="bg-[#3046E8] px-5 sm:px-10 py-5 flex flex-row items-center justify-center rounded-[12px] w-full cursor-pointer gap-4 sm:gap-8">
+        <div className="bg-[#3046E8] px-5 sm:px-10 py-5 flex flex-row items-center justify-center rounded-[12px] w-full cursor-pointer gap-4 sm:gap-8"  onClick={handleLogin}>
           <img
             src={Image.shieldCheck}
             alt="Shield Icon"

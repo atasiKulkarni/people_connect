@@ -1,4 +1,4 @@
-import React from "react";
+
 import { Image } from "../../../utility/Image";
 
 export default function SecurityNote() {

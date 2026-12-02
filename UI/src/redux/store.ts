@@ -2,15 +2,15 @@
 import { configureStore } from '@reduxjs/toolkit';
 import bannerReducer from "../features/Banner/slice/BannerSlice"
 import employeeReducer from "../features/Employee/slice/EmployeeSlice"
-import loginReducer from "../features/Login/slice/LoginSlice"
+import loginReducer from "../features/Login/loginSlice"
 import eventReducer from "../features/Events/slice/EventSlice"
-import appSettingsReducer from '../features/AppSettings/slice/AppSettingsSlice';
+// import appSettingsReducer from '../features/AppSettings/slice/AppSettingsSlice';
 import engageReducer from "../features/Engage/slice/EngageSlice"
 import authReducer from "./slices/authSlice";
 
 export const store = configureStore({
   reducer: {
-    appSettings: appSettingsReducer,
+    // appSettings: appSettingsReducer,
     auth: authReducer,
     banners: bannerReducer,
     employee: employeeReducer,

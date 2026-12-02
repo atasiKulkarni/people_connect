@@ -1,6 +1,5 @@
-import React from "react";
-import BrandPanel from "../features/Login/componenets/BrandPanel";
-import SignInCard from "../features/Login/componenets/SignInCard";
+
+import { BrandPanel,SignInCard } from "../features/Login";
 
 export default function LoginPage() {
   return (
