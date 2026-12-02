@@ -1,11 +1,11 @@
-// import illustration from "@/assets/login-illustration.svg";
 import React from "react";
 import { Image } from "../../../utility/Image";
+
 export default function BrandPanel() {
   return (
-    <section className="hidden flex-col justify-between rounded-2xl bg-transparent  md:flex">
+    <section className="flex flex-col justify-between rounded-2xl sm:rounded-l-2xl bg-panel lg:h-full min-h-0">
       {/* website logo and company name */}
-      <div className="flex items-center gap-4 p-10 ">
+      <div className="flex items-center gap-4 px-10 py-6 ">
         <img
           src={Image.peopleConnectLogo}
           alt=""
@@ -21,8 +21,8 @@ export default function BrandPanel() {
       </div>
 
       {/* title and description */}
-      <div className="mt-3 p-10">
-        <p className="text-5xl font-medium text-slate-900 font-Rubik ">
+      <div className="px-10 py-3">
+        <p className="text-4xl font-medium text-slate-900 font-Rubik ">
           Make every workday simpler
         </p>
         <p className=" text-[#4F5D78] mt-2 text-base font-normal font-Rubik">
@@ -31,11 +31,17 @@ export default function BrandPanel() {
         <div className="mt-4 h-1 w-[50px] bg-brand" />
       </div>
 
-      {/* sectrion image */}
-      <img src={Image.loginIllustartion} alt="" className="w-full" />
+      {/* section image */}
+      <div className="flex-1 min-h-0 flex items-end justify-center px-4">
+    <img
+      src={Image.loginIllustartion}
+      alt=""
+      className="h-full w-full object-contain"
+    />
+  </div>
 
       {/* footer */}
-      <p className="text-xs text-slate-500 p-10">
+      <p className="text-xs text-slate-500 px-10 pb-6">
         © 2026 People Connect. All rights reserved.
       </p>
     </section>

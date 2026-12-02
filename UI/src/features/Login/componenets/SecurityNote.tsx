@@ -1,14 +1,20 @@
 import React from "react";
-
+import { Image } from "../../../utility/Image";
 
 export default function SecurityNote() {
   return (
-    <div className="mt-10 flex max-w-sm items-start gap-3 border-t border-slate-200 pt-6">
-      {/* <Lock size={18} className="mt-1 text-emerald-600" /> */}
+    <div className="flex flex-col sm:flex-row gap-4 sm:gap-8 items-center px-4 sm:px-10 justify-center text-center sm:text-left">
+      <img
+        src={Image.lock}
+        alt="Lock Icon"
+        className="w-[24px] h-[24px] object-contain"
+      />
       <div>
-        <p className="font-medium text-slate-800">Your security is our priority</p>
-        <p className="text-sm text-slate-500">
-          We use secure authentication to protect your data and privacy.
+        <p className="font-medium text-black text-base">
+          Enterprise-grade protection
+        </p>
+        <p className="mt-1 text-sm text-[#68738A] font-normal">
+          Your account and company data stay protected at every step.
         </p>
       </div>
     </div>
