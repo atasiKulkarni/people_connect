@@ -2,10 +2,10 @@ import { Navigate, Route, Routes } from "react-router-dom";
 import ProtectedRoute from "./ProtectedRoute";
 import Login from "../pages/Login";
 import Dashboard from "../pages/Dashboard";
-import { Employee } from "../features/Employee/View/Screen/Employee";
 import MainLayout from "../layouts/MainLayout";
 import NotFoundPage from "../pages/NotFoundPage";
 import RedirectHandler from "../features/Login/componenets/RedirectHandler";
+import { Employee } from "../pages/Employee";
 
 export default function AppRoutes() {
   return (
