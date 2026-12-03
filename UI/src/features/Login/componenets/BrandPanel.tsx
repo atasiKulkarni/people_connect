@@ -5,7 +5,7 @@ export default function BrandPanel() {
   return (
     <section className="flex flex-col justify-between rounded-2xl lg:rounded-none lg:rounded-l-2xl bg-panel lg:h-full min-h-0">
       {/* website logo and company name */}
-      <div className="flex items-center gap-4 px-10 py-6 ">
+      <div className="flex items-center gap-3 px-10 py-6 ">
         <img
           src={Image.peopleConnectLogo}
           alt=""

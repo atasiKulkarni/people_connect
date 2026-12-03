@@ -13,6 +13,7 @@ export default function AppRoutes() {
     <Routes>
       {/* public */}
       {/* <Route path="/" element={<RedirectHandler />} /> */}
+         <Route path="/" element={<Login />} />
       <Route path="/login" element={<Login />} />
 
       {/* protected */}
