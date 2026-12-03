@@ -1,6 +1,6 @@
-import React from "react";
-import { Image } from "../../../../utility/Image";
-import type { EventItem } from "../../model/EventModel"; 
+
+import { Image } from "../../../utility/Image";
+import type { EventItem } from "../events.type";
 
 interface LeaveProps {
   data: EventItem[]; 

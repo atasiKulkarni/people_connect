@@ -1,4 +1,4 @@
-import React from "react";
+
 import type { MenuItemName } from "../prodile.type";
 import { Image } from "../../../utility/Image";
 

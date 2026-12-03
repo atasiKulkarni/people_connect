@@ -1,7 +1,5 @@
 import React  from 'react'
-import { BsActivity } from 'react-icons/bs';
-import { HiOutlinePhoto } from 'react-icons/hi2'
-import { IoBookmarkOutline } from 'react-icons/io5';
+import { Image } from '../../../utility/Image';
 type MenuItemName = "All Posts" | "My Activity" | "Saved Post";
 interface MenuProps {
   activeItem: MenuItemName;
@@ -59,7 +57,7 @@ export const Menu: React.FC<MenuProps> = ({ activeItem, setActiveItem }) => {
                  className={getClasses("All Posts")}
                  onClick={() => handleItemClick("All Posts")}
                >
-                 <HiOutlinePhoto className="w-6 h-6" color="gray" />
+                         <img src={Image.birthday} className="w-6 h-6" />
                  <p className="text-gray-800 font-[Rubik] font-normal text-sm ml-2">
                    All Posts
                  </p>
@@ -70,7 +68,7 @@ export const Menu: React.FC<MenuProps> = ({ activeItem, setActiveItem }) => {
                  className={getClasses("My Activity")}
                  onClick={() => handleItemClick("My Activity")}
                >
-                 <BsActivity className="w-6 h-6" color="gray" />
+                     <img src={Image.birthday} className="w-6 h-6" />
                  <p className="text-gray-800 font-[Rubik] font-normal text-sm ml-2">
                    My Activity
                  </p>
@@ -81,7 +79,7 @@ export const Menu: React.FC<MenuProps> = ({ activeItem, setActiveItem }) => {
                  className={getClasses("Saved Post")}
                  onClick={() => handleItemClick("Saved Post")}
                >
-                 <IoBookmarkOutline className="w-6 h-6" color="gray" />
+                         <img src={Image.birthday} className="w-6 h-6" />
                  <p className="text-gray-800 font-[Rubik] font-normal text-sm ml-2">
                    Saved Post
                  </p>

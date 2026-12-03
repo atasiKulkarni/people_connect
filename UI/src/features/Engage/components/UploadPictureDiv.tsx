@@ -1,5 +1,5 @@
 import React, { useRef } from "react";
-import { HiOutlinePhoto } from "react-icons/hi2";
+import { Image } from "../../../utility/Image";
 
 interface UploadProps {
   imageSrc: Blob | MediaSource | null ;
@@ -59,7 +59,7 @@ export const UploadPictureDiv = ({ imageSrc, setImageSrc }: UploadProps) => {
           </div>
         ) : (
           <>
-            <HiOutlinePhoto className="w-12 h-12 text-gray-500 mb-2" />
+                    <img src={Image.birthday} className="w-6 h-6" />
             <p className="text-blue-500 font-[Rubik] text-sm font-medium">
               Upload a file
             </p>

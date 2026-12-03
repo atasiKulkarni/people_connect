@@ -3,7 +3,7 @@ import { useNavigate } from "react-router-dom";
 import { Image } from "../../../utility/Image";
 import SecurityNote from "./SecurityNote";
 import { useAppDispatch } from "../../../utility/hooks";
-import { setAuthenticated } from "../loginSlice";
+// import { setAuthenticated } from "../loginSlice";
 import { ROUTES } from "../../../utility/constants/routes";
 
 
@@ -13,7 +13,7 @@ export default function SignInCard() {
  
  const handleLogin = () => {
   localStorage.setItem("token", "dev-token"); // placeholder only
-  dispatch(setAuthenticated(true));
+  // dispatch(setAuthenticated(true));
   navigate(ROUTES.DASHBOARD, { replace: true });
 };
 

@@ -1,12 +1,6 @@
-import React, { useState } from "react";
-import { Image } from "../../../../utility/Image";
-import { IoMdClose } from "react-icons/io";
-import { RiSendPlaneFill } from "react-icons/ri";
-// import { useSelector } from "react-redux";
-// import { selectEmployee } from "../../../Employee/slice/EmployeeSlice";
-import { getInitials } from "../../../../utility/Initials";
-// import { selectEvent } from "../../../Events/slice/EventSlice";
-// import type { EventItem } from "../../../Events/model/EventModel";
+import { useState } from "react";
+import { Image } from "../../../utility/Image";
+import { getInitials } from "../../../utility/Initials";
 
 interface Employee {
   id: number;
@@ -113,7 +107,7 @@ export const NoticeBoard = () => {
                       onClick={handleCloseModal}
                       className="absolute top-2 right-2 text-gray-500 hover:text-gray-800 cursor-pointer"
                     >
-                      <IoMdClose className="w-5 h-5 object-contain" />
+                              <img src={Image.birthday} className="w-6 h-6" />
                     </button>
                     <div className="border-b border-gray-300 pb-4">
                       <p className="text-[#005DAC] font-[Rubik] text-lg font-medium">
@@ -209,10 +203,7 @@ export const NoticeBoard = () => {
                               className="bg-[#005DAC] w-8 h-8 rounded-full flex items-center justify-center ml-3 p-2 hover:bg-blue-700 disabled:bg-gray-400"
                               disabled={!appreciationMessage.trim()}
                             >
-                              <RiSendPlaneFill
-                                className="w-5 h-5"
-                                color="white"
-                              />
+                                      <img src={Image.birthday} className="w-6 h-6" />
                             </button>
                           </div>
                         </>

@@ -1,15 +1,15 @@
-import React from "react";
-import { Navbar } from "./features/Dashboard/View/Components/Navbar";
-import { Outlet } from "react-router-dom"; // Import Outlet
 
-export const Home = () => {
-  return (
-    <div className="flex">
-      <Navbar />
+// import { Navbar } from "./features/Dashboard/View/Components/Navbar";
+// import { Outlet } from "react-router-dom"; // Import Outlet
 
-      <main className="flex-1 ">
-        <Outlet />
-      </main>
-    </div>
-  );
-};
+// export const Home = () => {
+//   return (
+//     <div className="flex">
+//       <Navbar />
+
+//       <main className="flex-1 ">
+//         <Outlet />
+//       </main>
+//     </div>
+//   );
+// };

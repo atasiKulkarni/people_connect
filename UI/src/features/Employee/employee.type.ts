@@ -1,5 +1,5 @@
-import type { Status } from "./employeeSlice";
 
+export type Status = 'idle' | 'loading' | 'succeeded' | 'failed';
 
 export interface EmployeeList {
     id: number;

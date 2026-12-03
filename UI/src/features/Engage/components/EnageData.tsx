@@ -1,8 +1,4 @@
-import React from "react";
-import { HiOutlinePhoto } from "react-icons/hi2";
-import { Image } from "../../../../utility/Image";
-import { GrAttachment } from "react-icons/gr";
-import { AiOutlineQuestion } from "react-icons/ai";
+import { Image } from "../../../utility/Image";
   export const RecondationsData = [
     {
       title: "People Connect wishes Nyra Pakhare a very Happy Birthday",
@@ -33,14 +29,14 @@ import { AiOutlineQuestion } from "react-icons/ai";
   export const createPostData = [
     {
       name: "Express In Pictures",
-      icon: <HiOutlinePhoto className="w-6 h-6" color="blue" />,
+      icon: <img src={Image.birthday} className="w-6 h-6" />,
     },
     {
       name: "Share Epic Reads",
-      icon: <GrAttachment className="w-6 h-6" color="purple" />,
+      icon: <img src={Image.birthdayWish} className="w-6 h-6" />,
     },
     {
       name: "Ask The Forum",
-      icon: <AiOutlineQuestion className="w-6 h-6" color="red" />,
+      icon:  <img src={Image.companyPolicy} className="w-6 h-6" />,
     },
   ];

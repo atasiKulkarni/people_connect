@@ -1,8 +1,7 @@
-import React from "react";
-import { Image } from "../../../../utility/Image";
-import { getInitials } from "../../../../utility/Initials";
-import type { EventItem } from "../../model/EventModel";
-import style from "../../style/Event.module.css";
+
+import { Image } from "../../../utility/Image";
+import type { EventItem } from "../events.type";
+
 interface LeaveProps {
   data: EventItem[];
 }
@@ -13,7 +12,7 @@ export const Birthday: React.FC<LeaveProps> = ({ data }) => {
     <div>
       {data.length > 0 ? (
         data.map((event) => (
-          <div className={style.birthdayContainter}>
+          <div className={"flex items-center mb-3"} key={event.email}>
             <div className="flex items-center ml-3">
               {event.profile_picture ? (
                 <img

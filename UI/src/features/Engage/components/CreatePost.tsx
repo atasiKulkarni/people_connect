@@ -1,12 +1,8 @@
-import React from "react";
-import { CiEdit } from "react-icons/ci";
-import { createPostData } from "../Components/EnageData";
+
 import { useState } from "react";
-import { IoMdClose } from "react-icons/io";
+import { Image } from "../../../utility/Image";
 import { UploadPictureDiv } from "./UploadPictureDiv";
-// import type { AppDispatch } from "../../../../redux/store";
-// import { useDispatch } from "react-redux";
-// import { createPost } from "../../action/EnagageAction";
+import { createPostData } from "./EnageData";
 
 const CreatePost = () => {
   const [show, setShow] = useState(false);
@@ -44,7 +40,7 @@ const CreatePost = () => {
       <div className="px-3 pt-2">
         <div className="w-full rounded-lg content-center items-center bg-white [box-shadow:0_0_12px_0px_rgba(0,0,0,0.1)] p-5">
           <div className="col-span-3 text-black flex items-center bg-white/10 w-full rounded-full p-2 h-9 content-center border border-gray-400">
-            <CiEdit className="w-7 h-7 " color="gray" />
+                       <img src={Image.birthday} className="w-6 h-6" />
             <input
               type="text"
               onClick={() => setShow(true)}
@@ -86,7 +82,7 @@ const CreatePost = () => {
               onClick={handleCloseModal}
               className="absolute top-2 right-2 text-gray-500 hover:text-gray-800 cursor-pointer"
             >
-              <IoMdClose className="w-5 h-5 object-contain" />
+                       <img src={Image.birthday} className="w-6 h-6" />
             </button>
             <div className="border-b border-gray-300 pb-4">
               <p className="text-[#005DAC] font-[Rubik] text-lg font-medium">

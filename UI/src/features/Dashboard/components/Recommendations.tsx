@@ -1,5 +1,5 @@
-import React,{useState} from "react";
-import { Image } from "../../../../utility/Image";
+import {useState} from "react";
+import { Image } from "../../../utility/Image";
 
 export const Recommendations = () => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);

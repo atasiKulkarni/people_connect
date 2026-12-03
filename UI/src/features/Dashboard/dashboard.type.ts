@@ -1,5 +1,5 @@
-import type { Status } from "./dashboardSlice";
 
+export type Status = 'idle' | 'loading' | 'succeeded' | 'failed';
 
 export interface BannerDetail {
     id: number;

@@ -4,7 +4,8 @@ import { Image } from "../utility/Image";
 import { Recommendations } from "../features/Dashboard/components/Recommendations";
 import { Updates } from "../features/Dashboard/components/Updates";
 import { Banner } from "../features/Dashboard/components/Banner";
-import { Events } from "./Events";
+// import { Banner } from "../features/Dashboard/components/Banner";
+// import { Events } from "./Events";
 
 export const Dashboard = () => {
 
@@ -119,7 +120,7 @@ export const Dashboard = () => {
                   </div>
                 </div>
               </div>
-              <Events  />
+              {/* <Events  /> */}
           
             </div>
           </div>

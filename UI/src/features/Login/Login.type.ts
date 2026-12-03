@@ -1,4 +1,5 @@
 
+export type Status = 'idle' | 'loading' | 'succeeded' | 'failed';
 
 export interface LoginList {
     id: number;

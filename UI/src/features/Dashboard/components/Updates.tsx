@@ -1,20 +1,16 @@
 import React, { useEffect } from "react";
-import { Image } from "../../../../utility/Image";
-import { IoIosHeartEmpty } from "react-icons/io";
-import { FaHeart } from "react-icons/fa";
-import { LiaBirthdayCakeSolid } from "react-icons/lia";
+import { Image } from "../../../utility/Image";
 import {  useState } from "react";
-import { IoMdClose } from "react-icons/io";
-import { RiSendPlaneFill } from "react-icons/ri";
 import { useNavigate } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import {
-  selectEngage,
-  selectEngageStatus,
-} from "../../../Engage/slice/EngageSlice";
-import type { AppDispatch } from "../../../../redux/store";
-import { getPost, toggleLike, toggleSave } from "../../../Engage/action/EnagageAction";
-import { IoBookmark, IoBookmarkOutline } from "react-icons/io5";
+import type { AppDispatch } from "../../../redux/store";
+// import {
+//   selectEngage,
+//   selectEngageStatus,
+// } from "../../../Engage/slice/EngageSlice";
+// import type { AppDispatch } from "../../../../redux/store";
+// import { getPost, toggleLike, toggleSave } from "../../../Engage/action/EnagageAction";
+
 
 export const Updates = () => {
   const [show, setShow] = useState(false);
@@ -22,8 +18,38 @@ export const Updates = () => {
   const baseUrl = import.meta.env.VITE_BASE_URL;
 
   const navigation = useNavigate();
-  const engageList = useSelector(selectEngage);
-  const status = useSelector(selectEngageStatus);
+  // const engageList = useSelector(selectEngage);
+
+    const engageList =[
+    {
+      event_type:"Birthday",
+      created_by:"John Doe",
+      employee_name:"Jane Smith",
+      title:"Birthday",
+      time_ago_display:"2 hours ago",
+      image_url:"/images/sample-post.jpg",
+      description:"Wishing you a fantastic birthday filled with joy and success! May this year bring you new opportunities and achievements. Happy Birthday!",
+      id:1,
+      is_liked:true,
+      is_saved:false
+   
+    },{
+      event_type:"Anniversary",
+      created_by:"John Doe",
+      employee_name:"Jane Smith",
+      title:"Aniversary",
+      time_ago_display:"2 hours ago",
+      image_url:"/images/sample-post.jpg",
+      description:"Wishing you a fantastic birthday filled with joy and success! May this year bring you new opportunities and achievements. Happy Birthday!",
+      id:1,
+      is_liked:true,
+      is_saved:false
+    }
+  ]
+
+   const  status = ""
+
+  // const status = useSelector(selectEngageStatus);
 
   const getStyledTitle = (title: string) => {
     if (!title) return null;
@@ -68,7 +94,7 @@ export const Updates = () => {
     new Array(engageList.length).fill(false)
   );
 
-  console.log("commentStates-->", commentStates);
+
   const [saveStates, setSaveStates] = useState(
     new Array(engageList.length).fill(false)
   );
@@ -76,15 +102,15 @@ export const Updates = () => {
     const handleLike = (id: number) => {
    
       const numericId = Number(id); 
-  console.log("numericId-->", numericId);
-         dispatch(toggleLike(numericId))
-            .unwrap()
-            .then((response) => {
-              console.log("display_liked status-->", response);
-              setLikedStates(response.liked); 
+
+        //  dispatch(toggleLike(numericId))
+        //     .unwrap()
+        //     .then((response) => {
+        //       console.log("display_liked status-->", response);
+        //       setLikedStates(response.liked); 
            
-            })
-            .catch((err) => console.log("Error:", err));
+        //     })
+        //     .catch((err) => console.log("Error:", err));
   
     };
     
@@ -98,14 +124,14 @@ export const Updates = () => {
   };
   const handleSave = (id: number) => {
     const numericId = Number(id);
-    console.log("numericId-->", numericId);
-    dispatch(toggleSave(numericId))
-      .unwrap()
-      .then((response) => {
-        console.log("display_saved status-->", response);
-        setSaveStates(response.liked);
-      })
-      .catch((err) => console.log("Error:", err));
+  
+    // dispatch(toggleSave(numericId))
+    //   .unwrap()
+    //   .then((response) => {
+    //     console.log("display_saved status-->", response);
+    //     setSaveStates(response.liked);
+    //   })
+    //   .catch((err) => console.log("Error:", err));
   };
 
   const SendWishes = () => {
@@ -115,39 +141,14 @@ export const Updates = () => {
     navigation("/home/engage");
   };
 
-  useEffect(() => {
+  // useEffect(() => {
  
-    if (status === "idle") {
-      dispatch(getPost());
-    }
-  }, [status, dispatch]);
-
-  // const engageList =[
-  //   {
-  //     event_type:"Birthday",
-  //     created_by:"John Doe",
-  //     employee_name:"Jane Smith",
-  //     title:"Birthday",
-  //     time_ago_display:"2 hours ago",
-  //     image_url:"/images/sample-post.jpg",
-  //     description:"Wishing you a fantastic birthday filled with joy and success! May this year bring you new opportunities and achievements. Happy Birthday!",
-  //     id:1,
-  //     is_liked:true,
-  //     is_saved:false
-   
-  //   },{
-  //     event_type:"Anniversary",
-  //     created_by:"John Doe",
-  //     employee_name:"Jane Smith",
-  //     title:"Aniversary",
-  //     time_ago_display:"2 hours ago",
-  //     image_url:"/images/sample-post.jpg",
-  //     description:"Wishing you a fantastic birthday filled with joy and success! May this year bring you new opportunities and achievements. Happy Birthday!",
-  //     id:1,
-  //     is_liked:true,
-  //     is_saved:false
+  //   if (status === "idle") {
+  //     dispatch(getPost());
   //   }
-  // ]
+  // }, [status, dispatch]);
+
+
   return (
     <div className="rounded-lg py-3 w-full">
       <div className="flex w-full justify-between bg-white p-3 rounded-lg">
@@ -235,13 +236,9 @@ export const Updates = () => {
                     onClick={() => handleLike(item.id)}
                   >
                     {item.is_liked ? (
-                      <FaHeart
-                        className="w-6 h-6 transition-colors duration-300 group-hover:text-blue-500"
-                        style={{ color: "red" }}
-                      />
+                              <img src={Image.birthday} className="w-6 h-6" />
                     ) : (
-                      <IoIosHeartEmpty className="w-6 h-6 transition-colors duration-300 group-hover:text-blue-500" />
-                    )}
+         <img src={Image.birthday} className="w-6 h-6" />                    )}
                   </div>
 
                   <div className="absolute left-10 -top-3 -translate-x-1/2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 whitespace-nowrap bg-[#fff] text-xs text-black px-3 py-1 rounded z-10 shadow-lg">
@@ -256,8 +253,7 @@ export const Updates = () => {
                       onClick={() => handleComment(index)}
                     >
                       <div className="flex text-black font-[Rubik] font-normal text-sm py-5 px-4">
-                        <LiaBirthdayCakeSolid className="w-6 h-6 transition-colors duration-300 group-hover:text-blue-500" />
-                      </div>
+         <img src={Image.birthday} className="w-6 h-6" />                      </div>
                       <div className="absolute left-5 top-12 -translate-x-1/2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 whitespace-nowrap bg-[#005DAC] text-xs text-white px-2 py-1 rounded z-10 after:content-[''] after:absolute after:left-1/2 after:-bottom-1 after:-translate-x-1/2 after:border-4 after:border-solid after:border-transparent after:border-t-[#005DAC]">
                         Send wishes
                       </div>
@@ -271,10 +267,8 @@ export const Updates = () => {
               >
                 <div className="flex text-black font-[Rubik] font-normal text-sm p-5">
                   {item.is_saved ? (
-                    <IoBookmark className="w-6 h-5 transition-colors duration-300 text-blue-500" />
-                  ) : (
-                    <IoBookmarkOutline className="w-6 h-5 transition-colors duration-300 group-hover:text-blue-500" />
-                  )}
+         <img src={Image.birthday} className="w-6 h-6" />                  ) : (
+         <img src={Image.birthday} className="w-6 h-6" />                  )}
                 </div>
                 <div className="absolute left-4 -top-3 -translate-x-1/2 opacity-0 transition-opacity duration-300 group-hover:opacity-100 whitespace-nowrap bg-[#fff] text-xs text-black px-3 py-1 rounded z-10 shadow-lg">
                   Bookmark
@@ -293,8 +287,7 @@ export const Updates = () => {
               onClick={() => setShow(false)}
               className="absolute top-2 right-2 text-gray-500 hover:text-gray-800 cursor-pointer"
             >
-              <IoMdClose className="w-5 h-5 object-contain" />
-            </button>
+         <img src={Image.birthday} className="w-6 h-6" />            </button>
             <div className="">
               <p className="text-[#005DAC] font-[Rubik] text-lg font-medium">
                 Let's Send Some Wishes !
@@ -306,11 +299,7 @@ export const Updates = () => {
                   className="w-full placeholder-gray-400 focus:outline-none text-sm text-gray-600 border border-gray-300 rounded p-2"
                 />
                 <div className="bg-[#005DAC] w-10 h-10 rounded-full content-center justify-items-center ml-3 p-2">
-                  <RiSendPlaneFill
-                    onClick={SendWishes}
-                    className="w-6 h-6 "
-                    color="white"
-                  />
+                         <img src={Image.birthday} className="w-6 h-6" />
                 </div>
               </div>
             </div>

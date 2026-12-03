@@ -1,5 +1,5 @@
-import type { Status } from "./engageSlice";
-
+// import type { Status } from "./engageSlice";
+export type Status = 'idle' | 'loading' | 'succeeded' | 'failed';
 
 
 // types.ts (or at the top of your controller)

@@ -1,5 +1,5 @@
-
-import { BrandPanel,SignInCard } from "../features/Login";
+import BrandPanel from "../features/Login/componenets/BrandPanel";
+import SignInCard from "../features/Login/componenets/SignInCard";
 
 export default function LoginPage() {
   return (

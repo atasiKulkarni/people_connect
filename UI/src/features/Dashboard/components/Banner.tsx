@@ -3,9 +3,9 @@ import { useState, useEffect, useRef } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { motion, AnimatePresence } from "framer-motion";
 import type { AppDispatch } from "../../../redux/store";
-import { selectBanners, selectBannerStatus } from "../dashboardSlice";
+// import { selectBanners, selectBannerStatus } from "../dashboardSlice";
 import type { BannerDetail } from "../dashboard.type";
-import { fetchBanners } from "../dashboardApi";
+// import { fetchBanners } from "../dashboardApi";
 
 
 const INTERVAL_TIME = 3000;
@@ -15,9 +15,22 @@ const BANNER_COLORS = ["bg-[#3b4ca5]", "bg-[#186a8e]"];
 
 export const Banner = () => {
   const dispatch = useDispatch<AppDispatch>();
-  const banners: BannerDetail[] = useSelector(selectBanners);
-
-  const status = useSelector(selectBannerStatus);
+//   const banners: BannerDetail[] = useSelector(selectBanners);
+const banners: BannerDetail[] = [
+  {
+    id: 1,
+    title: "Welcome to Our Platform",
+    description: "Discover new features and updates.",
+    image_url: "/images/banner1.png",
+  },
+  {
+    id: 2,
+    title: "Stay Connected",
+    description: "Join our community and stay informed.",
+    image_url: "/images/banner2.png",
+  }
+]
+//   const status = useSelector(selectBannerStatus);
   const [currentBanner, setCurrentBanner] = useState(0);
   const [progress, setProgress] = useState(0);
   const directionRef = useRef(1);
@@ -37,11 +50,11 @@ export const Banner = () => {
     }),
   };
 
-  useEffect(() => {
-    if (status === "idle") {
-      dispatch(fetchBanners());
-    }
-  }, [status, dispatch]);
+//   useEffect(() => {
+//     if (status === "idle") {
+//       dispatch(fetchBanners());
+//     }
+//   }, [status, dispatch]);
 
   useEffect(() => {
     if (banners.length === 0) return;

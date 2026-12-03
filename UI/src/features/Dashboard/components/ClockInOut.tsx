@@ -1,9 +1,7 @@
-import React from 'react'
+
 
 export const ClockInOut = () => {
-    // const Punch = () => {
-
-    // }
+  
   return (
     <div className='mr-6'>
          <div className="text-gray-400 flex w-full justify-end items-center">
