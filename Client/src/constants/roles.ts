@@ -1,0 +1,1 @@
+// ROLES = { ADMIN, HR, MANAGER, EMPLOYEE } as const

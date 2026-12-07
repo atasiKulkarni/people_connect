@@ -1,0 +1,1 @@
+	// Reads import.meta.env and validates it with zod, so the app fails at startup if a variable is missing
